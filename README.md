@@ -1,3 +1,5 @@
+> Educational prototype. Do not use for lending decisions. Validation and fairness have not been established.
+
 # Credit-Risk Analysis Model
 
 A comprehensive data pipeline and web application designed for credit risk analysis and personal finance management. This project processes credit application data to calculate risk scores, determines risk bands, computes personal finance metrics based on the 50/30/20 rule, and provides a user-friendly web dashboard.
@@ -7,7 +9,7 @@ A comprehensive data pipeline and web application designed for credit risk analy
 - **ETL Pipeline**: Seamlessly extracts, transforms, and loads credit application data from CSV files into a MySQL database.
 - **Credit Risk Scoring**: automated calculation of credit risk scores based on income, employment history, age, and family status. Assigns risk bands (Low, Medium, High).
 - **Personal Finance Metrics**: Computes budget allocations (Essentials, Wants, Savings) for each applicant.
-- **Web Dashboard**: A secure Flask-based web interface allowing users to:
+- **Web Dashboard**: A Flask-based web interface allowing users to:
   - Register and Login.
   - View their personal dashboard with financial overview.
   - Track income, expenses, and loans.
@@ -41,7 +43,7 @@ credit-risk-analysis-model/
 
 1. **Clone the Repository**
    ```bash
-   git clone <repository-url>
+   git clone https://github.com/AYUSHPALLAV1/CREDIT_RISK_ANALYSIS_ENGINE-.git
    cd "credit-risk analysis model"
    ```
 
@@ -103,3 +105,15 @@ Open your browser and navigate to `http://127.0.0.1:5000`.
 ## License
 
 [MIT](LICENSE)
+
+## Local configuration
+
+Use a dedicated local MySQL instance and a database account with rights to create the credit_engine schema and its tables. In PowerShell, create a virtual environment and configure the local file before running.
+
+```powershell
+py -m venv .venv
+.\.venv\Scripts\python -m pip install -r requirements.txt
+Copy-Item .env.example .env -Confirm
+```
+
+Fill DB_HOST, DB_USER, DB_PASSWORD and a unique SECRET_KEY in .env. Keep that file private. Run `.\.venv\Scripts\python app.py` and browse to http://127.0.0.1:5000/login. Use synthetic records. A connection error usually means the service is stopped, the credentials are missing, or schema creation is denied.
