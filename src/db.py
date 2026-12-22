@@ -1,11 +1,17 @@
 import os
 import pymysql
+from dotenv import load_dotenv
+from pathlib import Path
+
+load_dotenv(Path(__file__).resolve().parents[1] / ".env")
 
 
 def get_conn(db_name=None):
     host = os.environ.get("DB_HOST", "127.0.0.1")
     user = os.environ.get("DB_USER", "root")
-    password = os.environ.get("DB_PASSWORD", "ayush@1A")
+    password = os.environ.get("DB_PASSWORD")
+    if not password:
+        raise RuntimeError("Set DB_PASSWORD in .env before connecting to MySQL")
     kwargs = {
         "host": host,
         "user": user,
