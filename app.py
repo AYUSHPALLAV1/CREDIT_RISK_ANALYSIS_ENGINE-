@@ -7,7 +7,7 @@ from src.db import ensure_database, get_conn, create_web_tables
 
 
 app = Flask(__name__)
-app.secret_key = os.environ.get("SECRET_KEY", "dev-secret-key")
+app.secret_key = os.environ.get("SECRET_KEY") or os.urandom(32)
 
 
 def init_db():
@@ -523,5 +523,5 @@ def update_loan():
 
 if __name__ == "__main__":
     init_db()
-    app.run(host="127.0.0.1", port=5000, debug=True)
+    app.run(host="127.0.0.1", port=5000, debug=False)
 
